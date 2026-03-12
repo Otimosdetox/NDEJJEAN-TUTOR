@@ -17,7 +17,7 @@ app.get("/api/health", (req, res) => res.json({ status: "ok" }));
 app.get('/favicon.ico', (req, res) => res.status(204).end());
 
 // Serve static files from 'public' directory
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(process.cwd(), 'public')));
 
 // Ollama Proxy
 app.post("/api/ollama/:path", async (req, res) => {
@@ -38,9 +38,15 @@ app.post("/api/ollama/:path", async (req, res) => {
 
 // Fallback to index.html for SPA behavior
 app.get("*", (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+  res.sendFile(path.join(process.cwd(), 'public', 'index.html'));
 });
 
-app.listen(PORT, "0.0.0.0", () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-});
+// Export the app for Vercel
+export default app;
+
+// Only listen if not running on Vercel
+if (process.env.NODE_ENV !== 'production' || !process.env.VERCEL) {
+  app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server running on http://localhost:${PORT}`);
+  });
+}
