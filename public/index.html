@@ -7,6 +7,9 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script>
+    (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="mHu4294HUYFh-AiXbo-9S";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+    </script>
 </head>
 <body class="bg-black font-['Plus_Jakarta_Sans'] text-white antialiased overflow-hidden">
     
@@ -380,16 +383,14 @@
                 </div>
             </header>
 
-            <div class="flex-1 flex flex-col items-center justify-center p-6 text-center">
-                <div class="max-w-md glass-effect p-8 rounded-[2.5rem] border-white/5">
-                    <div class="h-16 w-16 bg-indigo-500/10 rounded-2xl flex items-center justify-center mb-6 mx-auto">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-400"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-                    </div>
-                    <h2 class="text-xl font-black tracking-tighter text-white mb-4">Welcome to Ndejjean Tutor</h2>
-                    <p class="text-sm text-neutral-500 leading-relaxed">
-                        Select a topic from the sidebar or start a new session to begin your learning journey with our AI assistant.
-                    </p>
-                </div>
+            <div class="flex-1 overflow-hidden">
+                <iframe
+                    src="https://www.chatbase.co/chatbot-iframe/mHu4294HUYFh-AiXbo-9S"
+                    width="100%"
+                    height="100%"
+                    frameborder="0"
+                    class="w-full h-full"
+                ></iframe>
             </div>
         </div>
     </div>

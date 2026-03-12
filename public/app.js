@@ -405,8 +405,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const newChatBtn = document.getElementById('new-chat');
     if (newChatBtn) {
         newChatBtn.addEventListener('click', () => {
-            // Placeholder for future chat initialization
-            console.log("New session started");
+            const iframe = chatSection.querySelector('iframe');
+            if (iframe) {
+                const src = iframe.src;
+                iframe.src = '';
+                iframe.src = src;
+            }
         });
     }
 });

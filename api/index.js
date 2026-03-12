@@ -1,6 +1,7 @@
 import express from "express";
 import path from "path";
 import { fileURLToPath } from 'url';
+import serverless from 'serverless-http';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -17,6 +18,7 @@ app.get("/api/health", (req, res) => res.json({ status: "ok" }));
 app.get('/favicon.ico', (req, res) => res.status(204).end());
 
 // Serve static files from 'public' directory
+// Note: process.cwd() is the root on Vercel
 app.use(express.static(path.join(process.cwd(), 'public')));
 
 // Ollama Proxy
@@ -44,8 +46,11 @@ app.get("*", (req, res) => {
 // Export the app for Vercel
 export default app;
 
-// Only listen if not running on Vercel
-if (process.env.NODE_ENV !== 'production' || !process.env.VERCEL) {
+// Export the handler for Netlify
+export const handler = serverless(app);
+
+// Only listen if not running on Vercel or Netlify
+if (process.env.NODE_ENV !== 'production' || (!process.env.VERCEL && !process.env.NETLIFY)) {
   app.listen(PORT, "0.0.0.0", () => {
     console.log(`Server running on http://localhost:${PORT}`);
   });
